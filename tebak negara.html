@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game Tebak Negara</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#1e1e2f;
+color:white;
+}
+
+.container{
+margin-top:50px;
+}
+
+img{
+width:250px;
+height:160px;
+border-radius:10px;
+border:3px solid white;
+}
+
+input{
+padding:10px;
+font-size:18px;
+margin-top:20px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+margin-left:10px;
+cursor:pointer;
+}
+
+#score{
+font-size:22px;
+margin-top:20px;
+}
+
+#result{
+margin-top:15px;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌍 Tebak Negara Dari Bendera</h1>
+
+<img id="flag" src="">
+
+<br>
+
+<input type="text" id="answer" placeholder="Tebak nama negara">
+
+<button onclick="checkAnswer()">Tebak</button>
+
+<div id="result"></div>
+<div id="score">Skor: 0</div>
+
+</div>
+
+<script>
+
+let score = 0
+
+const countries = [
+
+{name:"Indonesia",flag:"https://flagcdn.com/w320/id.png"},
+{name:"Japan",flag:"https://flagcdn.com/w320/jp.png"},
+{name:"Brazil",flag:"https://flagcdn.com/w320/br.png"},
+{name:"France",flag:"https://flagcdn.com/w320/fr.png"},
+{name:"Germany",flag:"https://flagcdn.com/w320/de.png"},
+{name:"United States",flag:"https://flagcdn.com/w320/us.png"},
+{name:"China",flag:"https://flagcdn.com/w320/cn.png"},
+{name:"India",flag:"https://flagcdn.com/w320/in.png"},
+{name:"Russia",flag:"https://flagcdn.com/w320/ru.png"},
+{name:"South Korea",flag:"https://flagcdn.com/w320/kr.png"},
+{name:"Canada",flag:"https://flagcdn.com/w320/ca.png"},
+{name:"Australia",flag:"https://flagcdn.com/w320/au.png"},
+{name:"Italy",flag:"https://flagcdn.com/w320/it.png"},
+{name:"Spain",flag:"https://flagcdn.com/w320/es.png"},
+{name:"Argentina",flag:"https://flagcdn.com/w320/ar.png"}
+
+]
+
+let currentCountry
+
+function nextQuestion(){
+
+currentCountry = countries[Math.floor(Math.random()*countries.length)]
+
+document.getElementById("flag").src = currentCountry.flag
+
+document.getElementById("answer").value = ""
+
+document.getElementById("result").innerText = ""
+
+}
+
+function checkAnswer(){
+
+let userAnswer = document.getElementById("answer").value.toLowerCase()
+
+if(userAnswer === currentCountry.name.toLowerCase()){
+
+score++
+
+document.getElementById("result").innerText="✅ Benar!"
+
+}else{
+
+document.getElementById("result").innerText="❌ Salah! Jawaban: "+currentCountry.name
+
+}
+
+document.getElementById("score").innerText="Skor: "+score
+
+setTimeout(nextQuestion,1500)
+
+}
+
+nextQuestion()
+
+</script>
+
+</body>
+</html>
